@@ -1,6 +1,3 @@
-- b43-firmware from rpm fusion nonfree tainted
-- weathr + backlight crontab setup
-
 - containers
   - caddy
   - forgejo under caddy

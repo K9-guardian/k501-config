@@ -4,4 +4,7 @@
     ansible_python_interpreter: "{{ ansible_playbook_python }}"
   roles:
     - { role: devsec.hardening.ssh_hardening, tags: ssh }
-    - { role: tailscale, tags: tailscale }
+    - { role: tailscale,    tags: tailscale }
+    - { role: b43-firmware, tags: b43-firmware }
+    - { role: cron,         tags: cron }
+    - { role: weathr,       tags: weathr }
