@@ -1,0 +1,26 @@
+- name: Enable linger for {{ ansible_facts.user_id }}
+  ansible.builtin.command:
+    cmd: "loginctl enable-linger {{ ansible_facts.user_uid }}"
+    creates: "/var/lib/systemd/linger/{{ ansible_facts.user_id }}"
+  become: true
+
+- name: Create quadlets folder for {{ ansible_facts.user_id }} containers
+  become: true
+  ansible.builtin.file:
+    path: "/etc/containers/systemd/users/{{ ansible_facts.user_uid }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '755'
+
+- name: Copy syncthing quadlets
+  become: true
+  ansible.builtin.template:
+    src: "syncthing/syncthing.container.j2"
+    dest: "/etc/containers/systemd/users/{{ ansible_facts.user_uid }}/syncthing.container"
+    owner: root
+    group: root
+    mode: '644'
+  notify:
+    - Reload systemd
+    - Restart syncthing

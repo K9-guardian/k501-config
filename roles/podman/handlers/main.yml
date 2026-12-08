@@ -1,0 +1,11 @@
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+    scope: user
+
+- name: Restart syncthing
+  ansible.builtin.systemd:
+    name: "syncthing"
+    state: restarted
+    enabled: true
+    scope: user
