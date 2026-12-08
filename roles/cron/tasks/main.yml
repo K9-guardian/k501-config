@@ -1,15 +1,15 @@
-- name: Set backlight to 0 at 8pm
+- name: Turn off screen at 8pm
   ansible.builtin.cron:
-    name: "Set backlight to 0"
+    name: "Turn off screen"
     minute: "0"
     hour: "20"
-    job: "echo 0 > /sys/class/backlight/acpi_video0/brightness"
+    job: "echo 4 > /sys/class/backlight/intel_backlight/bl_power"
   become: true
 
-- name: Set backlight to 10 at 8am
+- name: Turn on screen at 8am
   ansible.builtin.cron:
-    name: "Set backlight to 10"
+    name: "Turn on screen"
     minute: "0"
     hour: "8"
-    job: "echo 10 > /sys/class/backlight/acpi_video0/brightness"
+    job: "echo 0 > /sys/class/backlight/intel_backlight/bl_power"
   become: true

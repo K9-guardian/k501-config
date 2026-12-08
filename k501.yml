@@ -5,5 +5,5 @@
   roles:
     - { role: devsec.hardening.ssh_hardening, tags: ssh }
     - { role: tailscale,    tags: tailscale }
-    # - { role: cron,         tags: cron }
+    - { role: cron,         tags: cron }
     - { role: weathr,       tags: weathr }
