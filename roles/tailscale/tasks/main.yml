@@ -19,7 +19,7 @@
     name: artis3n.tailscale.machine
   vars:
     tailscale_authkey: "file:{{ tailscale_dir }}/authkey"
-    tailscale_tags: "{{ pavillion_tailscale_tags }}"
+    tailscale_tags: "{{ k501_tailscale_tags }}"
     # tailscale_args: "--reset --force-reauth"
 
 - name: Add tailscale0 interface to trusted zone
